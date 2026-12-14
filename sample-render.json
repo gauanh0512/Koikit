@@ -1,0 +1,51 @@
+{
+  "name": "test-blanks",
+  "out": ".\\outputs\\kstudio-sample",
+  "scripts_dir": ".\\scripts",
+  "lock": ".\\outputs\\RENDERING.lock",
+  "generate": [
+    {
+      "name": "mug",
+      "model": "flux",
+      "w": 1024,
+      "h": 1024,
+      "prompt": "Plain white mug on oak table, product photo",
+      "negative": "text, logo",
+      "seeds": [3333, 11]
+    },
+    {
+      "name": "rocks",
+      "model": "flux",
+      "count": 2,
+      "prompt": "Plain rocks glass, clear, empty, product photo"
+    }
+  ],
+  "edit": [
+    {
+      "name": "logo",
+      "in": ".\\inputs\\x.png",
+      "prompt": "Put the logo on the glass",
+      "takes": 2,
+      "megapixels": 1.0
+    }
+  ],
+  "wan": {
+    "jobs": [
+      {
+        "name": "mug-orbit",
+        "image": ".\\outputs\\kstudio-sample\\mug__s3333.png",
+        "prompt": "slow orbit around the mug, soft studio light",
+        "seconds": 4,
+        "quality": "draft",
+        "width": 1280,
+        "height": 704
+      }
+    ]
+  },
+  "upscale": {
+    "in": ".\\outputs\\kstudio-sample",
+    "out": ".\\outputs\\kstudio-sample\\up",
+    "scale": 4,
+    "model": "realesrgan-x4plus"
+  }
+}

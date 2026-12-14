@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+out/
+tests/out*/
+blanks.json
+kstudio-render.ps1
+*.mp4
+!docs/img/*.mp4

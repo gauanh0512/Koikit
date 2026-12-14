@@ -1,0 +1,53 @@
+{
+  "_note": "Starting values only. logo_w is the logo width as a fraction of the product's visible width at the logo row. max_h is the max logo height as a fraction of product height. cy is the vertical center of the logo (0 top, 1 bottom of the product bbox). curve 0 = flat, 1 = full cylinder wrap. Tune per blank, then save the number here.",
+  "tumbler-etch": {
+    "finish": "etch",
+    "logo_w": 0.85,
+    "max_h": 0.3,
+    "cy": 0.5,
+    "curve": 1,
+    "alpha": 0.9
+  },
+  "mug-print": {
+    "finish": "print",
+    "logo_w": 0.6,
+    "max_h": 0.4,
+    "cy": 0.55,
+    "curve": 0.8
+  },
+  "rocks-frost": {
+    "finish": "frost",
+    "logo_w": 0.5,
+    "max_h": 0.45,
+    "cy": 0.58,
+    "curve": 1
+  },
+  "stemless-frost": {
+    "finish": "frost",
+    "logo_w": 0.68,
+    "max_h": 0.3,
+    "cy": 0.5,
+    "curve": 1
+  },
+  "keyhanger-burn": {
+    "finish": "burn",
+    "logo_w": 0.5,
+    "max_h": 0.45,
+    "cy": 0.5,
+    "curve": 0
+  },
+  "keychain-frost": {
+    "finish": "frost",
+    "logo_w": 0.75,
+    "max_h": 0.3,
+    "cy": 0.55,
+    "curve": 0
+  },
+  "plate-print": {
+    "finish": "print",
+    "logo_w": 0.55,
+    "max_h": 0.45,
+    "cy": 0.5,
+    "curve": 0
+  }
+}

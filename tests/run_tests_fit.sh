@@ -99,4 +99,48 @@ for fit in pad none; do
   [ "$(corners $O/p_"$fit"_first.png $EXPP)" = "4" ] && [ "$(corners $O/p_"$fit"_last.png $EXPP)" = "4" ]; ok $? 0 "F6 portrait tile, --fit $fit: all 4 corners visible first and last"
 done
 $K promo $O/tile.png $O/portrait.png $O/tile.png --out $O/multi.mp4 --ratio gig-video --seconds 6 --fit pad --caption "Your logo on real gifts" >/dev/null 2>&1; ok $? 0 "F7 pad with 3 stills, fades and a caption builds"
+# F8 the reel caption used to be one drawtext line and was clipped on both edges
+python3 -c 'from PIL import Image; Image.new("RGB",(640,640),(18,18,22)).save("'"$O"'/dark.png")'
+$K promo $O/dark.png --out $O/cap.mp4 --ratio reel --seconds 2 --zoom 1.0 --caption "Demo mockup. Flat composite, not a photo." >$O/cap.txt 2>&1; RC=$?
+ffmpeg -v error -y -ss 0.5 -i $O/cap.mp4 -frames:v 1 $O/cap.png
+PY=0
+python3 - "$O/cap.png" <<'PY'
+import sys
+import numpy as np
+from PIL import Image, ImageFont
+import kstudio
+a = np.asarray(Image.open(sys.argv[1]).convert('RGB'))
+H, W = a.shape[:2]
+if (W, H) != (720, 1280):
+    sys.exit(1)
+white = (a[:,:,0] > 200) & (a[:,:,1] > 200) & (a[:,:,2] > 200)
+if int(white.sum()) < 40:
+    sys.exit(1)
+ys, xs = np.where(white)
+margin = 12
+if xs.min() < margin or xs.max() >= W - margin or ys.min() < margin or ys.max() >= H - margin:
+    sys.exit(1)
+bands, on = 0, False
+for y in range(H):
+    hit = bool(white[y].any())
+    if hit and not on:
+        bands += 1
+    on = hit
+if bands < 2:
+    sys.exit(1)
+cap = "Demo mockup. Flat composite, not a photo."
+fp = kstudio.font_path()
+for name, (w, h) in kstudio.RATIOS.items():
+    lay = kstudio.layout_caption(cap, w, h, fp)
+    if not lay:
+        sys.exit(1)
+    fs, lines, border, y = lay
+    font = ImageFont.truetype(fp, fs)
+    for line in lines:
+        if font.getlength(line) > w - 2 * margin:
+            sys.exit(1)
+sys.exit(0)
+PY
+PY=$?
+ok $((RC + PY)) 0 "F8 long reel caption wraps and stays inside the frame"
 echo "----"; echo "fit tests: passed $P, failed $F"; [ $F = 0 ]

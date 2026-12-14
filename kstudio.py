@@ -18,7 +18,7 @@ Windows paths (scripts folder, lock file, Python, ComfyUI) come from CLI flags, 
 keys, or environment variables. Defaults are relative: .\\scripts, .\\outputs\\RENDERING.lock,
 python, .\\ComfyUI.
 """
-import argparse, difflib, glob, json, math, os, re, shutil, subprocess, sys
+import argparse, difflib, glob, json, math, os, re, shutil, subprocess, sys, tempfile
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
@@ -67,6 +67,64 @@ def find_font(size):
 def font_path():
     for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 'C:/Windows/Fonts/arialbd.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'):
         if os.path.exists(p): return p
+    return None
+def _ff_path(p):
+    return p.replace('\\', '/').replace(':', '\\:').replace("'", r"\'")
+def _text_width(font, s):
+    if not s: return 0.0
+    if hasattr(font, 'getlength'): return float(font.getlength(s))
+    return float(font.getbbox(s)[2])
+def _wrap_caption(text, font, max_w, break_words=False):
+    """Word-wrap onto lines of at most max_w. Returns None if a word itself is wider, unless break_words."""
+    words = text.split()
+    if not words: return []
+    lines, cur = [], ''
+    def flush():
+        nonlocal cur
+        if cur: lines.append(cur); cur = ''
+    for w in words:
+        if _text_width(font, w) > max_w:
+            if not break_words: return None
+            flush(); buf = ''
+            for ch in w:
+                if buf and _text_width(font, buf + ch) > max_w:
+                    lines.append(buf); buf = ch
+                else: buf += ch
+            cur = buf
+            continue
+        nxt = w if not cur else cur + ' ' + w
+        if _text_width(font, nxt) <= max_w: cur = nxt
+        else: flush(); cur = w
+    flush()
+    return lines
+def layout_caption(text, W, H, fontfile):
+    """Wrap the caption and shrink the font until the box sits inside the frame with a margin.
+    Returns (fontsize, lines, boxborder, y) where y is the top of the first line, or None."""
+    if not (text or '').split() or W < 16 or H < 16: return None
+    margin = max(12, int(round(min(W, H) * 0.03)))
+    boxborder = 14
+    max_w = W - 2 * margin - 2 * boxborder - 2  # 2px spare: ffmpeg measures about 1px wider than Pillow
+    if max_w < 8:
+        margin, boxborder = 4, 4
+        max_w = max(8, W - 2 * margin - 2 * boxborder - 2)
+    fs = max(8, int(H * 0.04))
+    while fs >= 8:
+        font = ImageFont.truetype(fontfile, fs) if fontfile else find_font(fs)
+        lines = _wrap_caption(text, font, max_w, break_words=(fs == 8))
+        if not lines:
+            fs -= 1; continue
+        try: ascent, descent = font.getmetrics()
+        except Exception: ascent, descent = fs, max(1, fs // 5)
+        stride = max(1, ascent + descent)
+        block_below = len(lines) * stride
+        if block_below <= H - 2 * margin - 2 * boxborder:
+            y_pref = int(round(H * 0.84))
+            y_min = margin + boxborder
+            y_max = H - margin - boxborder - block_below
+            if y_max < y_min:
+                fs -= 1; continue
+            return fs, lines, boxborder, min(max(y_pref, y_min), y_max)
+        fs -= 1
     return None
 
 # ---------------------------------------------------------------- lint
@@ -366,16 +424,21 @@ def promo_cmd(stills, out, ratio='reel', seconds=4.0, fade=0.4, caption=None, mu
     last = 'v0'
     for i in range(1, n):
         parts.append('[%s][v%d]xfade=transition=fade:duration=%.2f:offset=%.2f[x%d]' % (last, i, fade, i * per, i)); last = 'x%d' % i
+    cap_file = None
     if caption:
-        fp = font_path(); txt = caption.replace("'", "\u2019").replace(':', '\\:').replace('%', '\\%'); fs = int(H * 0.04)
-        ff = ("fontfile='%s':" % fp.replace('\\', '/').replace(':', '\\:')) if fp else ''
-        parts.append("[%s]drawtext=%stext='%s':fontcolor=white:fontsize=%d:box=1:boxcolor=black@0.55:boxborderw=14:x=(w-text_w)/2:y=h*0.84[vout]" % (last, ff, txt, fs)); last = 'vout'
+        fp = font_path(); lay = layout_caption(caption, W, H, fp)
+        if lay:
+            fs, lines, border, y = lay
+            fd, cap_file = tempfile.mkstemp(prefix='koikit-cap-', suffix='.txt'); os.close(fd)
+            with open(cap_file, 'w', encoding='utf-8') as fh: fh.write('\n'.join(lines) + '\n')
+            ff = ("fontfile='%s':" % _ff_path(fp)) if fp else ''
+            parts.append("[%s]drawtext=%stextfile='%s':expansion=none:text_align=center:fontcolor=white:fontsize=%d:box=1:boxcolor=black@0.55:boxborderw=%d:x=(w-text_w)/2:y=%d[vout]" % (last, ff, _ff_path(cap_file), fs, border, y)); last = 'vout'
     cmd = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error'] + inputs
     if music: cmd += ['-i', music]
     cmd += ['-filter_complex', ';'.join(parts), '-map', '[%s]' % last]
     if music: cmd += ['-map', '%d:a' % n, '-af', 'afade=t=out:st=%.2f:d=0.8' % max(0, seconds - 0.8), '-shortest', '-c:a', 'aac']
     cmd += ['-t', '%.2f' % seconds, '-r', str(fps), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]
-    return cmd, notes
+    return cmd, notes, cap_file
 
 def cmd_promo(a):
     stills = []
@@ -385,12 +448,17 @@ def cmd_promo(a):
         log('Wan engine: add a "wan" block to the render manifest. It calls generate_video.ps1 from the scripts folder (manifest scripts_dir, or KSTUDIO_SCRIPTS, default .\\scripts).'); return 2
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     if a.zoom <= 0: raise SystemExit('--zoom must be > 0 (1.0 = no zoom)')
-    cmd, notes = promo_cmd(stills, a.out, a.ratio, a.seconds, a.fade, a.caption, a.music, fit=a.fit, zoom=a.zoom, pad_color=a.pad_color)
-    for nt in notes: log('note:', nt)
-    if a.dry_run: log(' '.join('"%s"' % c if ' ' in c else c for c in cmd)); return 0
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if r.returncode: log(r.stderr[-1500:]); return 1
-    log('wrote', a.out); return 0
+    cmd, notes, cap_file = promo_cmd(stills, a.out, a.ratio, a.seconds, a.fade, a.caption, a.music, fit=a.fit, zoom=a.zoom, pad_color=a.pad_color)
+    try:
+        for nt in notes: log('note:', nt)
+        if a.dry_run: log(' '.join('"%s"' % c if ' ' in c else c for c in cmd)); return 0
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode: log(r.stderr[-1500:]); return 1
+        log('wrote', a.out); return 0
+    finally:
+        if cap_file and not a.dry_run:
+            try: os.remove(cap_file)
+            except OSError: pass
 
 # ---------------------------------------------------------------- check
 def ocr_text(path):

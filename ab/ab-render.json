@@ -1,0 +1,13 @@
+{
+  "name": "ab-demo",
+  "out": ".\\outputs\\ab-demo",
+  "wait_idle_min": 240,
+  "scripts_dir": ".\\scripts",
+  "lock": ".\\outputs\\RENDERING.lock",
+  "python": "python",
+  "comfy_dir": ".\\ComfyUI",
+  "comfy": {
+    "jobs_file": ".\\ab\\ab-jobs.json",
+    "prefix": "ab"
+  }
+}

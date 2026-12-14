@@ -1,0 +1,34 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  bash-suites:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg, fonts, and PowerShell 7
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          curl -fsSL -o /tmp/pwsh.tar.gz -L https://github.com/PowerShell/PowerShell/releases/download/v7.5.4/powershell-7.5.4-linux-x64.tar.gz
+          sudo mkdir -p /opt/pwsh /tmp/pwsh
+          sudo tar -xzf /tmp/pwsh.tar.gz -C /opt/pwsh
+          sudo chmod +x /opt/pwsh/pwsh
+          sudo ln -sfn /opt/pwsh/pwsh /tmp/pwsh/pwsh
+          /tmp/pwsh/pwsh -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+      - name: Main suite
+        run: bash tests/run_tests.sh
+      - name: Extra suite
+        run: bash tests/run_tests_extra.sh
+      - name: Stderr and naming suite
+        run: bash tests/run_tests_stderr.sh
+      - name: Promo fit suite
+        run: bash tests/run_tests_fit.sh

@@ -1,0 +1,29 @@
+{
+  "models": {
+    "zimage": {
+      "kind": "zimage_turbo",
+      "unet": "z_image_turbo_bf16.safetensors",
+      "clip": "qwen_3_4b_fp8_mixed.safetensors",
+      "vae": "ae.safetensors",
+      "steps": 8,
+      "shift": 3
+    },
+    "klein4b": {
+      "kind": "flux2_klein",
+      "unet": "flux-2-klein-4b.safetensors",
+      "clip": "qwen_3_4b_fp4_flux2.safetensors",
+      "vae": "flux2-vae.safetensors",
+      "steps": 4
+    }
+  },
+  "jobs": [
+    {
+      "model": "zimage",
+      "name": "plain-mug",
+      "prompt": "Plain white mug on a light oak table, product photo, no text, no logo",
+      "seed": 1,
+      "w": 1024,
+      "h": 1024
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "sample-job",
+  "out": "out/sample-job",
+  "frame": {
+    "size": "1600x2000",
+    "tag": "Concept mockup"
+  },
+  "sheet_cols": 2,
+  "check": {
+    "min_size": "1600x2000",
+    "ratio": "4:5"
+  },
+  "items": [
+    {
+      "id": "wide-tumbler",
+      "blank": "samples/blank-tumbler.png",
+      "logo": "samples/logo-wide-thin.png",
+      "preset": "tumbler-etch",
+      "label": "Koi & Co. Demo | 20 oz tumbler"
+    },
+    {
+      "id": "pier-stemless",
+      "blank": "samples/blank-stemless.png",
+      "logo": "samples/logo-north-pier.jpg",
+      "preset": "stemless-frost",
+      "label": "North Pier Coffee (fictional) | Stemless glass"
+    },
+    {
+      "id": "koi-rocks",
+      "blank": "samples/blank-rocks.png",
+      "logo": "samples/logo-koi.png",
+      "preset": "rocks-frost",
+      "label": "Koi & Co. Demo | Rocks glass"
+    },
+    {
+      "id": "demo-mug",
+      "blank": "samples/blank-mug.png",
+      "logo": "samples/logo-mug.webp",
+      "preset": "mug-print",
+      "body": [360, 240, 900, 1080],
+      "label": "Koi & Co. Demo | 11 oz mug, full color print"
+    }
+  ]
+}

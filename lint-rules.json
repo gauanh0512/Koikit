@@ -1,0 +1,36 @@
+{
+  "_note": "FAIL stops a render. Edit this file for your own shop. The UK-to-US list is here so listing text stays in US spelling. banned_fail and banned_warn are examples, not a legal review.",
+  "uk_to_us": {
+    "colour": "color",
+    "colours": "colors",
+    "coloured": "colored",
+    "aluminium": "aluminum",
+    "favourite": "favorite",
+    "centre": "center",
+    "centred": "centered",
+    "customise": "customize",
+    "customised": "customized",
+    "personalise": "personalize",
+    "personalised": "personalized",
+    "organisation": "organization",
+    "jewellery": "jewelry",
+    "grey": "gray",
+    "whisky": "whiskey",
+    "licence": "license",
+    "metre": "meter",
+    "litre": "liter",
+    "programme": "program",
+    "colourful": "colorful",
+    "honour": "honor",
+    "neighbour": "neighbor",
+    "theatre": "theater"
+  },
+  "banned_fail": [
+    "wholesale",
+    "free mockup"
+  ],
+  "banned_warn": [
+    "guarantee",
+    "free shipping"
+  ]
+}

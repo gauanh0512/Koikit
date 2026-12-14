@@ -23,7 +23,6 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PNG_LEVEL = 1  # lossless PNG, faster encode, bigger files
 
 def studio_default(env_name, fallback):
     v = os.environ.get(env_name)
@@ -236,7 +235,7 @@ def do_logoswap(blank_path, logo_path, preset, out_path, registry=None, blank_na
         ink_on = round(float((hull > 0)[ink].mean()), 3) if ink.any() else None
     placed = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1) if len(xs) else None
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
-    Image.fromarray(out).save(out_path, compress_level=PNG_LEVEL)
+    Image.fromarray(out).save(out_path)
     return dict(out=out_path, blank=blank_path, logo=logo_path, preset=p, body=list(bb), placed_bbox=list(placed) if placed else None,
                 placed_w_frac_of_body=round((placed[2] - placed[0]) / float(vis_w), 3) if placed else None,
                 centre_offset_px=[round(((placed[0] + placed[2]) / 2 - (lx0 + lx1) / 2), 1), round(((placed[1] + placed[3]) / 2 - cy), 1)] if placed else None,
@@ -283,7 +282,7 @@ def frame_image(path, out, size=(1600, 2000), bg=(20, 17, 12), label=None, tag=N
         f = find_font(int(W * 0.035)); tw = d.textlength(label, font=f); d.text(((W - tw) / 2, y), label, fill=(241, 237, 228), font=f); y += int(W * 0.06)
     if tag:
         f = find_font(int(W * 0.022)); tw = d.textlength(tag, font=f); d.text(((W - tw) / 2, y), tag, fill=(220, 190, 123), font=f)
-    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True); canvas.save(out, compress_level=PNG_LEVEL); return out
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True); canvas.save(out); return out
 
 def cmd_frame(a):
     bg = tuple(int(v) for v in a.bg.split(','))

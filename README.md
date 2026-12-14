@@ -86,7 +86,7 @@ python kstudio.py promo out/readme-run/raw/demo-mug.png out/readme-run/raw/wide-
 - Text QA uses tesseract, rapidocr, or `ocr-windows.ps1` if one of them is installed. If none is, the check says the text was not verified. It does not invent a pass.
 - Presets were chosen by eye. Re-tune `logo_w` when the product changes.
 - A 122 px logo is flagged because it would be scaled up. Run an upscaler you trust before you use it at print size.
-- PNG output uses Pillow `compress_level=1` (still lossless, larger files). See `CHANGELOG.md`.
+- PNG output uses Pillow's default compression. `compress_level=1` was tested and rejected (small speed gain, much bigger files). See `CHANGELOG.md`.
 
 ## Windows paths
 

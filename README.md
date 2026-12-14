@@ -108,7 +108,7 @@ Nothing is pinned to a particular PC. Defaults are relative. A flag wins over th
 bash tests/run_tests.sh          # 18
 bash tests/run_tests_extra.sh    # 21
 bash tests/run_tests_stderr.sh   # 18
-bash tests/run_tests_fit.sh      # 21
+bash tests/run_tests_fit.sh      # 22
 ```
 
 The lock tests and the stderr tests need PowerShell 7 available as `/tmp/pwsh/pwsh`. GitHub Actions installs that, plus ffmpeg. `tests/fake_comfy.py` is a local stub for the ComfyUI client. It is not a real server.

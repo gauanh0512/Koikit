@@ -1,0 +1,39 @@
+{
+  "title": "KoiKit Studio Pipeline",
+  "aspect": "9:16",
+  "fps": 30,
+  "badge_style": "star",
+  "hold_s": 2.1,
+  "transition_s": 0.25,
+  "summary": {
+    "enabled": true,
+    "hold_s": 2.8,
+    "title": "KoiKit Studio Pipeline"
+  },
+  "items": [
+    {
+      "media": "../docs/img/tracked-callout-glass.jpg",
+      "title": "real glass clip",
+      "subtitle": "Hand-held 11 oz rocks, laser etch",
+      "badge": "01"
+    },
+    {
+      "media": "../docs/img/rocks-glass-before-after.jpg",
+      "title": "squat rocks base",
+      "subtitle": "Blender Cycles 1:1 product render",
+      "badge": "02"
+    },
+    {
+      "media": "../docs/img/logoswap-mug.png",
+      "title": "flat mockup",
+      "subtitle": "kstudio logoswap placement preview",
+      "badge": "03"
+    },
+    {
+      "media": "../docs/img/diorama-25d-keyframes.jpg",
+      "title": "diorama reel",
+      "subtitle": "2.5D standee template render",
+      "badge": "04"
+    }
+  ]
+}

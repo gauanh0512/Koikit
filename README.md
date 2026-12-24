@@ -2,7 +2,9 @@
 
 KoiKit is a set of one-command Python scripts for a small shop that engraves or prints custom gifts. You give it a blank product photo and a logo. It builds a placement preview, a contact sheet, a short promo clip, and a local QA report.
 
-It is meant for a solo maker: an Etsy shop, a TikTok Shop seller, or a laser shop. It runs on your own machine. It does not call a cloud API, and it does not include model weights.
+Studio folders add local video tools: a 2.5D cardboard-standee diorama pipeline, a drift-locked product callout tracker, a beat-drop detector, and a CPU glassmorphism card reel.
+
+It is meant for a solo maker: an Etsy shop, a TikTok Shop seller, or a laser shop. It runs on your own machine. It does not call a cloud API, and it does not include model weights. Core mockup commands need Python, Pillow, NumPy, OpenCV, and ffmpeg. The diorama path also needs Blender Cycles (OptiX on an NVIDIA GPU such as an RTX 5080) and optional local weights listed in `KIT.md`.
 
 The preview is a flat composite. It is there so you can check size and placement before you spend time on a photoreal render.
 
@@ -19,6 +21,46 @@ python kstudio.py run sample-job.json
 That writes `out/sample-job/`: one framed tile per item, `sheet.jpg`, and `REPORT.md`. Exit code 0 means there is no FAIL row. A WARN does not fail the run.
 
 `scripts/make_demo_assets.py` draws the blanks and the fictional logos (a tumbler, a mug, a stemless glass, a rocks glass, "Koi & Co. Demo", "North Pier Coffee (fictional)", a thin wide wordmark, and a 122 px logo). The sample job and the tests use those files.
+
+## What's New (Studio Video & Motion Upgrades)
+
+Four local tools landed next to `kstudio.py`. Each line is the full command. `$0` after the packages are installed. No paid API.
+
+| Tool | One-line usage |
+|---|---|
+| Diorama standee cutout | `python diorama-studio/make_standee_cutout.py --input path/to/character.png --out diorama-studio/maker_standee.png --skip-rembg` |
+| Diorama Cycles render | `blender --background --python diorama-studio/diorama_render.py -- --scene diorama-studio/example_scene.json --out out/diorama-silent.mp4` |
+| Diorama VO + foley + music | `python diorama-studio/diorama_assemble.py --scene diorama-studio/example_scene.json --video out/diorama-silent.mp4 --vo vo.wav --out out/diorama-final.mp4` |
+| Optical-flow callout tracker | `python motion-studio/optical_flow_tracker.py clip.mov --anchor "11 OZ HEAVY BASE / LASER-ETCHED:0.42:0.47" --out-json out/tracks.json --render-overlay out/tracked-callout.mp4` |
+| Beat-drop detector | `python motion-studio/beat_drop_detector.py track.mp3 --top-k 4 --min-gap 1.5 --target-cut 3.0 --json-out out/beats.json` |
+| Glassmorphism card reel | `python motion-studio/sovyre_cards_reel.py motion-studio/sovyre_example.json --out out/cards-reel.mp4` |
+
+- **Diorama studio** (`diorama-studio/`): FLUX.1 schnell (commercial-OK, Apache-2.0) plus `rembg` make die-cut standees. Blender 5.x Cycles OptiX extrudes 6 mm kraft cardboard, draws native 3D signs, and writes 9:16 or 16:9. Assemble adds Kokoro-82M VO (or `--vo`), synced procedural foley, and a music bed, mastered to `-14 LUFS`. Details: `diorama-studio/README.md`.
+- **Callout tracker**: OpenCV Lucas-Kanade optical flow plus `TrackerMIL` drift lock. Writes `tracks.json`. `--render-overlay` draws a pill whose leader line meets the outer border.
+- **Beat-drop detector**: ffmpeg decode, NumPy 0.1 s RMS loudness jumps, onset snap, optional `--target-cut` audio trim. No librosa.
+- **Card reel**: NumPy, Pillow, OpenCV, ffmpeg. Dark glass cards, spring-pop, 0.25 s whip-pan, pop/whoosh SFX, summary grid, `--vo` with 9 dB ducking, `-14 LUFS`. 9:16 and 16:9. `sovyre_example.json` uses stills already in `docs/img/`.
+
+Optional studio packages: `pip install -r requirements-studio.txt`. Tracker and card reel run on CPU. Diorama render wants a local NVIDIA GPU.
+
+## Real Product Showcase (Kooltao Custom Laser-Engraved Glassware)
+
+Physical 11 oz rocks glass, the same squat proportions in Blender, a drift-locked callout on handheld footage, and keyframes from the two local reel pipelines.
+
+Real laser-etched glass vs. earlier composite vs. 1:1 millimeter-accurate Blender Cycles OptiX squat render:
+
+![Real etched rocks glass, earlier composite, and 1:1 Blender Cycles squat render](docs/img/rocks-glass-before-after.jpg)
+
+Drift-locked optical-flow callout pinned to handheld etched rocks glass footage:
+
+![Pill callout locked onto a laser-etched dog on a handheld rocks glass](docs/img/tracked-callout-glass.jpg)
+
+Four keyframes from the 2.5D cardboard-standee-in-3D-diorama Cycles OptiX explainer:
+
+![Four keyframes from the 2.5D cardboard standee diorama reel](docs/img/diorama-25d-keyframes.jpg)
+
+Six keyframes from the CPU glassmorphism spring-pop card reel, including the whip-pan and the summary grid:
+
+![Six keyframes from the dark glassmorphism card reel](docs/img/glassmorphism-reel-keyframes.jpg)
 
 ## Commands
 
@@ -109,6 +151,7 @@ bash tests/run_tests.sh          # 18
 bash tests/run_tests_extra.sh    # 21
 bash tests/run_tests_stderr.sh   # 18
 bash tests/run_tests_fit.sh      # 22
+bash tests/run_tests_studio.sh   # studio CLIs, compile, beat drop, tracker, card reel
 ```
 
 The lock tests and the stderr tests need PowerShell 7 available as `/tmp/pwsh/pwsh`. GitHub Actions installs that, plus ffmpeg. `tests/fake_comfy.py` is a local stub for the ComfyUI client. It is not a real server.
@@ -119,10 +162,10 @@ KoiKit was built by a small team of AI agents running in Grok Bot, working for o
 
 What that looked like in practice:
 
-- Every command is covered by shell tests (79 checks across four suites) that run in GitHub Actions on each push.
+- Every command is covered by shell tests that run in GitHub Actions on each push. The original four suites are 79 checks. `tests/run_tests_studio.sh` covers the studio CLIs.
 - Speed changes are measured on the real machine before they ship. A PNG speedup that looked good on a test box gave only 1.12x on the real PC and made files 84% bigger, so it was rolled back (see `CHANGELOG.md`).
 - Nothing calls a paid API. Models, weights and third-party tools are linked, never bundled, and their licenses are listed in `THIRD_PARTY.md` and `KIT.md`.
-- All sample art is synthetic and generated by `scripts/make_demo_assets.py`. No customer work is in this repo.
+- Core sample art is synthetic and generated by `scripts/make_demo_assets.py`. Showcase photos in `docs/img/` are Kooltao shop pieces and local studio renders of those pieces. No customer order files are in this repo.
 
 ## License
 

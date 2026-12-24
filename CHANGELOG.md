@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Studio video tools: `diorama-studio/` (standee cutout, Blender Cycles diorama render, VO/foley/music assemble), `motion-studio/optical_flow_tracker.py`, `motion-studio/beat_drop_detector.py`, `motion-studio/sovyre_cards_reel.py`.
+- Showcase stills in `docs/img/` for the laser-etched rocks glass, the tracked callout, the diorama reel, and the glassmorphism reel.
+- Optional packages live in `requirements-studio.txt`. Core `requirements.txt` is unchanged.
+- Machine-specific studio paths were replaced with `PATH`, relative defaults, and `KSTUDIO_LOCK`.
+
 ## 0.1.0
 
 - First public cut of KoiKit. The command-line tool is `kstudio.py`.

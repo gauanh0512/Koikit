@@ -32,3 +32,5 @@ jobs:
         run: bash tests/run_tests_stderr.sh
       - name: Promo fit suite
         run: bash tests/run_tests_fit.sh
+      - name: Studio suite
+        run: bash tests/run_tests_studio.sh

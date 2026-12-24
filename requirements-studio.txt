@@ -1,0 +1,10 @@
+# Optional extras for diorama-studio/ and motion-studio/.
+# The core CLI still uses requirements.txt only.
+# ffmpeg / ffprobe stay system packages.
+# Blender 5.x, ComfyUI, FLUX.1 schnell, and Kokoro-82M weights are not bundled.
+
+soundfile>=0.12
+scipy>=1.11
+rembg>=2.0
+# Kokoro VO: pip install kokoro
+# rembg model weights download on first use. Check the license of the model you pick.

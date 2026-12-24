@@ -1,0 +1,200 @@
+{
+  "format": "9:16",
+  "fps": 30,
+  "duration_sec": 12,
+  "samples": 36,
+  "set": {
+    "wall_color": "#1B463F",
+    "floor_color": "#AD7242",
+    "floor_color_dark": "#7E4E28",
+    "side_wall_color": "#24333B",
+    "studio_bg_color": "#050507",
+    "side_wall": true,
+    "shelves": true,
+    "workbench": true,
+    "lamp_on": true,
+    "bokeh_orbs": true
+  },
+  "standees": [
+    {
+      "id": "maker",
+      "image_path": "maker_standee.png",
+      "height_m": 0.2,
+      "pos": [
+        -0.095,
+        -0.02,
+        0
+      ],
+      "rot_z_deg": 7,
+      "thickness_mm": 6,
+      "edge_color": "#B98B5A",
+      "base_slot": true,
+      "enter_sec": 0.35,
+      "anim": "pop_up",
+      "sfx": "pop"
+    },
+    {
+      "id": "giftbox",
+      "image_path": "giftbox_standee.png",
+      "height_m": 0.14,
+      "pos": [
+        0.1,
+        0.01,
+        0
+      ],
+      "rot_z_deg": -9,
+      "thickness_mm": 6,
+      "edge_color": "#B98B5A",
+      "base_slot": true,
+      "enter_sec": 4.2,
+      "anim": "drop_in",
+      "sfx": "thud"
+    }
+  ],
+  "signs": [
+    {
+      "id": "chalk_main",
+      "style": "chalkboard",
+      "title": "STUDIO POC",
+      "text": "3 STEPS\n1. CUTOUT\n2. 3D SET\n3. RENDER",
+      "pos": [
+        0.1,
+        0.175,
+        0
+      ],
+      "rot_z_deg": -10,
+      "width_m": 0.18,
+      "height_m": 0.18,
+      "title_size": 0.021,
+      "text_size": 0.016,
+      "enter_sec": 0,
+      "anim": "static"
+    },
+    {
+      "id": "hang_badge",
+      "style": "hanging_sign",
+      "title": "DIORAMA ENGINE",
+      "text": "2.5D STANDEES",
+      "bg_color": "#F3C75B",
+      "title_color": "#261B12",
+      "text_color": "#A82015",
+      "pos": [
+        -0.01,
+        0.06,
+        0.3
+      ],
+      "rot_z_deg": 0,
+      "width_m": 0.23,
+      "height_m": 0.072,
+      "title_size": 0.013,
+      "text_size": 0.02,
+      "enter_sec": 1.1,
+      "anim": "swing_in"
+    },
+    {
+      "id": "table_callout",
+      "style": "table_card",
+      "title": "NATIVE 3D TEXT",
+      "text": "ZERO TEXT GARBLE",
+      "pos": [
+        0.005,
+        -0.105,
+        0
+      ],
+      "rot_z_deg": 3,
+      "width_m": 0.185,
+      "height_m": 0.068,
+      "title_size": 0.012,
+      "text_size": 0.014,
+      "enter_sec": 8.2,
+      "anim": "pop_up",
+      "sfx": "ding"
+    }
+  ],
+  "shots": [
+    {
+      "start_sec": 0,
+      "end_sec": 4,
+      "cam_from": [
+        -0.14,
+        -0.78,
+        0.26
+      ],
+      "cam_to": [
+        -0.02,
+        -0.68,
+        0.24
+      ],
+      "target_from": [
+        0,
+        0.05,
+        0.16
+      ],
+      "target_to": [
+        0.01,
+        0.05,
+        0.16
+      ],
+      "lens_mm": 46,
+      "fstop": 2.2
+    },
+    {
+      "start_sec": 4,
+      "end_sec": 8,
+      "cam_from": [
+        0.22,
+        -0.62,
+        0.21
+      ],
+      "cam_to": [
+        0.1,
+        -0.54,
+        0.19
+      ],
+      "target_from": [
+        0.07,
+        0.03,
+        0.11
+      ],
+      "target_to": [
+        0.05,
+        0.03,
+        0.12
+      ],
+      "lens_mm": 52,
+      "fstop": 2.2
+    },
+    {
+      "start_sec": 8,
+      "end_sec": 12,
+      "cam_from": [
+        -0.04,
+        -0.58,
+        0.17
+      ],
+      "cam_to": [
+        0.04,
+        -0.76,
+        0.25
+      ],
+      "target_from": [
+        0,
+        -0.05,
+        0.09
+      ],
+      "target_to": [
+        0,
+        0.04,
+        0.15
+      ],
+      "lens_mm": 46,
+      "fstop": 2.4
+    }
+  ],
+  "audio": {
+    "vo_voice": "af_heart",
+    "vo_speed": 1.08,
+    "vo_text": "Flat cartoon cutouts, mounted as real cardboard standees inside a miniature 3D set. Warm tabletop lighting, crisp native Blender signs with zero text garble, and smooth motion-control camera moves.",
+    "sfx_events": []
+  }
+}

@@ -1,6 +1,6 @@
 # Free local tools for a small shop
 
-A short list for design, stills, video, and simple 3D. Each row was checked on 2026-12-14 by reading the official LICENSE file or the model card linked below. This is a reading of those texts, not legal advice. Licenses change. Open the file again before you rely on it for paid work.
+A short list for design, stills, video, and simple 3D. Each row was checked on 2026-12-14 by reading the official LICENSE file or the model card linked below. The Kokoro-82M row was checked on 2026-12-24. This is a reading of those texts, not legal advice. Licenses change. Open the file again before you rely on it for paid work.
 
 Nothing here is bundled with KoiKit. "Commercial use: yes" means the license grants use that can be commercial, sometimes with extra rules (copyleft, or a list of banned uses). It does not mean a particular checkpoint will look good, and it does not quote anyone's speed numbers.
 
@@ -21,7 +21,8 @@ Hardware is whatever that same page actually says. If it does not say, the cell 
 | Real-ESRGAN | Upscale a still. The render manifest's `upscale` block calls your `upscale.ps1`. | https://github.com/xinntao/Real-ESRGAN (`LICENSE`) | BSD-3-Clause | Yes. Don't use the author's name to endorse a product (clause 3). | The PyTorch instructions expect an NVIDIA GPU. VRAM depends on the image. No single number is in the LICENSE. |
 | faster-whisper | Captions from audio or video. | https://github.com/SYSTRAN/faster-whisper (`LICENSE`) | MIT | Yes | CPU or CUDA, via CTranslate2. Memory depends on which Whisper weights you download. Those weights are separate and are not in this repo. |
 | FFmpeg | Ken Burns promos, assembly, and the video QA in `check`. | https://ffmpeg.org/legal.html | LGPL-2.1-or-later, or GPL-2.0-or-later when GPL parts are compiled in | Yes, for using it. Shipping a binary follows that build's license. | No GPU is required for the `promo` command in KoiKit (libx264). |
-| Blender | 3D mockups and files for a shop. | https://www.blender.org/about/license/ | Source defaults to GPL-2.0-or-later. The same page says a binary distribution of Blender is GPL-3.0-or-later. | Yes. The page says you may use Blender for any purpose, and artwork you create is yours. Shipping a modified Blender follows the GPL. | A normal desktop. A GPU helps the viewport. A specific card size was not copied here. |
+| Blender | 3D mockups and files for a shop. `diorama-studio/diorama_render.py` drives Cycles. | https://www.blender.org/about/license/ | Source defaults to GPL-2.0-or-later. The same page says a binary distribution of Blender is GPL-3.0-or-later. | Yes. The page says you may use Blender for any purpose, and artwork you create is yours. Shipping a modified Blender follows the GPL. | A normal desktop. A GPU helps the viewport. A specific card size was not copied here. |
+| Kokoro-82M | Local TTS voiceover for `diorama_assemble.py`. | https://huggingface.co/hexgrad/Kokoro-82M and https://github.com/hexgrad/kokoro (`LICENSE`) | Apache-2.0. The model card metadata says `license: apache-2.0`. The GitHub LICENSE file is the Apache-2.0 text. | Yes, under Apache-2.0. | CPU is enough for this 82M model. Weights are not in this repo. |
 | Inkscape | Vector logos and paths you can send to a laser. | https://inkscape.org/about/license/ and the 1.4.4 `COPYING` file: https://gitlab.com/inkscape/inkscape/-/raw/INKSCAPE_1_4_4/COPYING | Most source is GPL-2.0-or-later. The 1.4.4 COPYING file says the complete binaries are GPL-3.0-or-later. | Yes. The license page says files you export belong to you. Shipping a modified Inkscape follows the GPL. | CPU. No GPU required. A RAM figure was not stated on the page that was read. |
 | InstantMesh | Image to a 3D mesh, if you want a rough product mockup. | https://github.com/TencentARC/InstantMesh (`LICENSE` and `README.md`) | Apache-2.0 | Yes, under Apache-2.0. | README asks for Python >= 3.10, PyTorch >= 2.1, CUDA >= 12.1. The demo can split across two GPUs. A single VRAM number is not stated. Treat a specific card size as unverified. |
 
@@ -40,6 +41,6 @@ These showed up while the list above was being checked. They are not recommended
 
 ## Not re-checked
 
-These names came up around the same shop notes and were **not** opened against a LICENSE file for this page. Treat every one of them as **unverified**. Do not assume commercial use is allowed: Qwen-Image, Qwen-Image-Edit, Qwen-Image-2.1, Juggernaut, BiRefNet, IC-Light, Kokoro, ACE-Step, Ollama, MusicGen weights, MiniMax-H3, Hailuo.
+These names came up around the same shop notes and were **not** opened against a LICENSE file for this page. Treat every one of them as **unverified**. Do not assume commercial use is allowed: Qwen-Image, Qwen-Image-Edit, Qwen-Image-2.1, Juggernaut, BiRefNet, IC-Light, ACE-Step, Ollama, MusicGen weights, MiniMax-H3, Hailuo.
 
 The `qwen` and `juggernaut` strings that `render` accepts are labels for your own `generate.ps1`. They are not an approval of a checkpoint.

@@ -1,6 +1,6 @@
 # Third-party software
 
-KoiKit does not bundle these. Install them yourself. Versions below are the licenses read on 2026-12-14, not a promise about a later release.
+KoiKit does not bundle these. Install them yourself. Versions below are the licenses read on 2026-12-14, not a promise about a later release. Studio extras (soundfile, SciPy, rembg, Kokoro) were checked on 2026-12-24.
 
 ## Required to run the CLI
 
@@ -20,5 +20,10 @@ KoiKit does not bundle these. Install them yourself. Versions below are the lice
 | Tesseract, or rapidocr, or `ocr-windows.ps1` | Text check inside `check` | Not re-read for this file. Treat the license as unverified until you open the copy you install. | Unverified |
 | Your own `generate.ps1`, `edit.ps1`, `upscale.ps1`, `generate_video.ps1` | What the PowerShell file from `render` calls | Yours | Yours |
 | Model weights | Not in this repo | See `KIT.md` | See `KIT.md` |
+| [soundfile](https://github.com/bastibe/python-soundfile/blob/master/LICENSE) | WAV I/O in `diorama_assemble.py` | BSD-3-Clause | Yes |
+| [SciPy](https://github.com/scipy/scipy/blob/main/LICENSE.txt) | Foley filters and resampling in `diorama_assemble.py` | BSD-3-Clause | Yes |
+| [rembg](https://github.com/danielgatis/rembg/blob/main/LICENSE.txt) | Background cut for standees | MIT | Yes. Model weights rembg downloads are separate. |
+| [Kokoro](https://github.com/hexgrad/kokoro/blob/main/LICENSE) and [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | Optional local VO in `diorama_assemble.py` | Apache-2.0 (GitHub LICENSE and the model card `license: apache-2.0`) | Yes, under Apache-2.0. Weights are not in this repo. |
+| Blender | `diorama_render.py` | See `KIT.md` | Artwork you render is yours. |
 
 `tests/fake_comfy.py` is part of KoiKit (MIT). It only pretends to be ComfyUI so the client can be tested offline.

@@ -8,3 +8,6 @@ blanks.json
 kstudio-render.ps1
 *.mp4
 !docs/img/*.mp4
+tracks.json
+beats.json
+RENDERING.lock
